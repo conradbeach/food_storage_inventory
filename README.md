@@ -113,11 +113,8 @@ is only reachable over Tailscale:
 - kamal-proxy listens on `127.0.0.1:8380` and routes by host name. It's shared
   by every Kamal app on the server (Obsidian Reminders runs there too); keep
   their proxy settings in sync.
-- Images go to GitHub Container Registry (`ghcr.io/conradbeach/food_storage_inventory`), so the
-  app can be deployed from any machine, the home server included. Kamal logs in
-  with `gh auth token`, so the deploying machine's `gh` needs the
-  `write:packages` and `delete:packages` scopes (the post-deploy hook deletes
-  old images): `gh auth refresh -s write:packages,delete:packages`.
+- Kamal runs a local registry and tunnels it over SSH, so no Docker Hub account
+  is needed.
 
 ### First deploy
 
